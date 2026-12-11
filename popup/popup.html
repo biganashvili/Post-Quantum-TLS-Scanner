@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Post-Quantum TLS Scanner</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <div id="verdict" class="verdict gray">
+      <div class="verdict-text">
+        <div id="headline">Checking…</div>
+        <div id="host" class="host"></div>
+      </div>
+    </div>
+    <p id="summary" class="summary"></p>
+  </header>
+
+  <section id="components-section" hidden>
+    <h2>TLS connection</h2>
+    <table id="components"></table>
+  </section>
+
+  <section id="recs-section" hidden>
+    <h2>What to change (NIST PQC guidance)</h2>
+    <ol id="recs"></ol>
+  </section>
+
+  <section id="chain-section" hidden>
+    <details>
+      <summary>Certificate chain</summary>
+      <ul id="chain"></ul>
+    </details>
+  </section>
+
+  <footer>
+    <label class="toggle"><input type="checkbox" id="auto"> Scan pages automatically</label>
+    <button id="rescan" type="button">Re-scan</button>
+  </footer>
+  <p class="fineprint">Checks the TLS connection your browser made to this page's main document. A corporate TLS-inspection proxy will show its own settings, not the site's. Scanning briefly attaches Chrome's debugger, which shows a banner while it runs.</p>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

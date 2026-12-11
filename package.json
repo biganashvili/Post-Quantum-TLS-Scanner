@@ -1,0 +1,1 @@
+{ "type": "module", "private": true, "license": "MIT","scripts": { "test": "node test/run.mjs", "icons": "python3 tools/make_icons.py", "build": "node tools/build.mjs" } }
